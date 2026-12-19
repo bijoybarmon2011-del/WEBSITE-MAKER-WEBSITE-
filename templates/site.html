@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ site.title }} • CYBER SHR 1K{% endblock %}
+{% block content %}
+<section class="hero compact">
+  <div class="eyebrow"><span></span> PUBLISHED WEBSITE</div>
+  <h1>{{ site.title }}</h1>
+  <p class="lead">Your website is published. Share the link or download the project files.</p>
+</section>
+<section class="panel result-panel">
+  <div class="success-mark">✓</div><h2>Website is live</h2>
+  <p class="muted">Your public website URL</p>
+  <div class="url-box"><a href="{{ public_url }}" target="_blank" rel="noopener">{{ public_url }}</a><button class="button small" type="button" onclick="navigator.clipboard.writeText({{ public_url|tojson }}).then(()=>this.textContent='Copied!')">Copy link</button></div>
+  <div class="actions">
+    <a class="button primary" href="{{ public_url }}" target="_blank" rel="noopener">Open website ↗</a>
+    <a class="button secondary" href="{{ url_for('download_zip', slug=site.slug) }}">Download ZIP ↓</a>
+    <a class="button ghost" href="{{ url_for('index') }}">Back to builder</a>
+  </div>
+  <div class="preview-wrap"><div class="preview-label">LIVE PREVIEW <span>Sandboxed</span></div>
+    <iframe title="Website preview" src="{{ public_url }}" sandbox="allow-scripts allow-forms" loading="lazy"></iframe>
+  </div>
+  <p class="security-note">Uploaded pages run in a restricted browser sandbox. This is a basic public demo publisher, not a replacement for a managed production hosting platform.</p>
+</section>
+{% endblock %}
